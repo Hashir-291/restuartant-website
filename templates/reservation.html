@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Reserve a Table — Forno Rosso{% endblock %}
+{% block body_class %}page-reservation{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <p class="eyebrow">Reserve a Table</p>
+  <h1>Tables Are Lit Nightly at 5:00 PM</h1>
+  <p class="page-header-copy">Parties of 8 or more, please call us directly at {{ restaurant.phone }}.</p>
+</section>
+
+<section class="section section-narrow">
+  <form class="form-card ticket-form" method="POST" action="{{ url_for('reservation') }}" novalidate>
+    <div class="form-row">
+      <label>
+        Full Name
+        <input type="text" name="name" required placeholder="Your full name">
+      </label>
+      <label>
+        Party Size
+        <input type="number" name="party_size" min="1" max="7" required placeholder="2">
+      </label>
+    </div>
+    <div class="form-row">
+      <label>
+        Email
+        <input type="email" name="email" required placeholder="you@example.com">
+      </label>
+      <label>
+        Phone
+        <input type="tel" name="phone" placeholder="+92 3XX XXXXXXX">
+      </label>
+    </div>
+    <div class="form-row">
+      <label>
+        Date
+        <input type="date" name="date" required>
+      </label>
+      <label>
+        Time
+        <input type="time" name="time" required>
+      </label>
+    </div>
+    <label>
+      Notes <span class="optional">(allergies, occasions, seating requests)</span>
+      <textarea name="notes" rows="3" placeholder="Anything we should know?"></textarea>
+    </label>
+    <button type="submit" class="btn btn-ember">Confirm Reservation</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Contact — Forno Rosso{% endblock %}
+{% block body_class %}page-contact{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <p class="eyebrow">Get in Touch</p>
+  <h1>Questions, Events, Private Dining</h1>
+</section>
+
+<section class="section split-section">
+  <form class="form-card" method="POST" action="{{ url_for('contact') }}" novalidate>
+    <label>
+      Name
+      <input type="text" name="name" required placeholder="Your full name">
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" required placeholder="you@example.com">
+    </label>
+    <label>
+      Subject
+      <input type="text" name="subject" placeholder="What's this about?">
+    </label>
+    <label>
+      Message
+      <textarea name="message" rows="5" required placeholder="Tell us how we can help"></textarea>
+    </label>
+    <button type="submit" class="btn btn-ember">Send Message</button>
+  </form>
+
+  <div class="info-card">
+    <h3>Visit</h3>
+    <p>{{ restaurant.address }}</p>
+    <h3>Call</h3>
+    <p>{{ restaurant.phone }}</p>
+    <h3>Email</h3>
+    <p>{{ restaurant.email }}</p>
+    <h3>Hours</h3>
+    {% for day, time in restaurant.hours %}
+      <p class="hours-row"><span>{{ day }}</span><span>{{ time }}</span></p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

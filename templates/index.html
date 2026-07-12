@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Forno Rosso — Wood. Fire. Time.{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="hero-ember"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">A Wood-Fired Trattoria</p>
+    <h1>Wood.<br>Fire.<br><em>Time.</em></h1>
+    <p class="hero-copy">
+      Every dish at Forno Rosso passes through one 900°F oven, built from
+      volcanic stone and fed only with oak. No shortcuts — just heat,
+      patience, and dough that's rested for 48 hours.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('menu') }}" class="btn btn-ember">View the Menu</a>
+      <a href="{{ url_for('reservation') }}" class="btn btn-outline">Reserve a Table</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-featured">
+  <div class="section-head">
+    <p class="eyebrow">Straight From the Oven</p>
+    <h2>Tonight's Selects</h2>
+  </div>
+  <div class="ticket-grid">
+    {% for item in featured %}
+    <article class="ticket">
+      {% if item.tag %}<span class="ticket-stamp">{{ item.tag }}</span>{% endif %}
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.desc }}</p>
+      <div class="ticket-price">${{ item.price }}</div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section-story">
+  <div class="story-grid">
+    <div class="story-copy">
+      <p class="eyebrow">Since 2011</p>
+      <h2>One Oven. One Fire. No Substitutes.</h2>
+      <p>
+        Forno Rosso was built around a single wood-fired oven imported from
+        Naples in pieces and reassembled by hand. Everything we serve is
+        shaped by what that oven can do — dishes that want smoke, char,
+        and the patience of slow heat.
+      </p>
+      <a href="{{ url_for('about') }}" class="link-arrow">Read our story →</a>
+    </div>
+    <div class="story-quote">
+      <p>&ldquo;The crust remembers the fire.&rdquo;</p>
+      <span>— House philosophy, printed on every menu since day one</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section-visit">
+  <div class="visit-inner">
+    <p class="eyebrow">Plan Your Visit</p>
+    <h2>Tables are lit nightly at 5:00 PM.</h2>
+    <a href="{{ url_for('reservation') }}" class="btn btn-ember">Reserve a Table</a>
+  </div>
+</section>
+
+{% endblock %}

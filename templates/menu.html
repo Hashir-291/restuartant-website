@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Menu — Forno Rosso{% endblock %}
+{% block body_class %}page-menu{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <p class="eyebrow">The Menu</p>
+  <h1>What Comes Out of the Fire</h1>
+  <p class="page-header-copy">Four courses, one heat source. Prices in USD.</p>
+</section>
+
+<section class="section">
+  <div class="menu-tabs" id="menuTabs">
+    {% for category in menu.keys() %}
+    <button class="menu-tab {{ 'active' if loop.first }}" data-target="cat-{{ loop.index }}">{{ category }}</button>
+    {% endfor %}
+  </div>
+
+  {% for category, items in menu.items() %}
+  <div class="menu-panel {{ 'active' if loop.first }}" id="cat-{{ loop.index }}">
+    <h2 class="menu-category-title">{{ category }}</h2>
+    <div class="ticket-grid">
+      {% for item in items %}
+      <article class="ticket">
+        {% if item.tag %}<span class="ticket-stamp">{{ item.tag }}</span>{% endif %}
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.desc }}</p>
+        <div class="ticket-price">${{ item.price }}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

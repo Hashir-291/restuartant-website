@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Our Story — Forno Rosso{% endblock %}
+{% block body_class %}page-about{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <p class="eyebrow">Our Story</p>
+  <h1>Built Around One Oven</h1>
+</section>
+
+<section class="section section-narrow">
+  <p class="lede">
+    In 2011, our founder Marco Ferrante shipped a volcanic-stone oven from
+    Naples to Karachi in eleven crates. It took two months to rebuild by
+    hand, and every recipe on our menu has been shaped by what that single
+    oven can do.
+  </p>
+  <p>
+    Forno Rosso isn't a pizzeria that also serves pasta — it's a kitchen
+    organized around fire. Our dough rests for 48 hours before it ever
+    sees the oven. Our ragù simmers for twelve. Nothing here is rushed,
+    because the oven doesn't rush either.
+  </p>
+  <p>
+    Today the kitchen is run by Marco's daughter, Chiara, who trained in
+    Modena before coming home to keep the fire lit. The recipes have
+    grown, but the rule hasn't changed: if it can't be made better by
+    wood and heat, it doesn't go on the menu.
+  </p>
+</section>
+
+<section class="section section-values">
+  <div class="values-grid">
+    <div class="value-card">
+      <h3>The Oven</h3>
+      <p>Volcanic stone, oak-fed, held at 900°F every service — the only heat source in the kitchen.</p>
+    </div>
+    <div class="value-card">
+      <h3>The Dough</h3>
+      <p>48-hour cold ferment, milled Italian flour, hand-stretched to order.</p>
+    </div>
+    <div class="value-card">
+      <h3>The Table</h3>
+      <p>Small dining room, twelve tables, reservations recommended on weekends.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-visit">
+  <div class="visit-inner">
+    <p class="eyebrow">Come Sit With Us</p>
+    <h2>We keep the fire going every night.</h2>
+    <a href="{{ url_for('reservation') }}" class="btn btn-ember">Reserve a Table</a>
+  </div>
+</section>
+{% endblock %}

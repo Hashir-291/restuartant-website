@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Login — Forno Rosso{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-target="loginForm">Sign In</button>
+      <button class="auth-tab" data-target="registerForm">Create Account</button>
+    </div>
+
+    <form id="loginForm" class="form-card auth-form active" method="POST" action="{{ url_for('login') }}" novalidate>
+      <input type="hidden" name="action" value="login">
+      <label>
+        Email
+        <input type="email" name="email" required placeholder="you@example.com">
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" required placeholder="••••••••">
+      </label>
+      <button type="submit" class="btn btn-ember">Sign In</button>
+    </form>
+
+    <form id="registerForm" class="form-card auth-form" method="POST" action="{{ url_for('login') }}" novalidate>
+      <input type="hidden" name="action" value="register">
+      <label>
+        Name
+        <input type="text" name="name" required placeholder="Your full name">
+      </label>
+      <label>
+        Email
+        <input type="email" name="email" required placeholder="you@example.com">
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" required placeholder="At least 8 characters">
+      </label>
+      <button type="submit" class="btn btn-ember">Create Account</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
