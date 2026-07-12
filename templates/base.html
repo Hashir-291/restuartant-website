@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Forno Rosso — Wood-Fired Trattoria{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="{{ url_for('index') }}" class="brand">
+      <span class="brand-mark">FR</span>
+      <span class="brand-name">Forno<em>Rosso</em></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' }}">Home</a>
+      <a href="{{ url_for('menu') }}" class="{{ 'active' if request.endpoint == 'menu' }}">Menu</a>
+      <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}">About</a>
+      <a href="{{ url_for('contact') }}" class="{{ 'active' if request.endpoint == 'contact' }}">Contact</a>
+      {% if logged_in_user %}
+        <a href="{{ url_for('logout') }}">Sign Out</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="{{ 'active' if request.endpoint == 'login' }}">Login</a>
+      {% endif %}
+      <a href="{{ url_for('reservation') }}" class="nav-cta">Reserve a Table</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-stack">
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">
+          <span>{{ message }}</span>
+          <button class="flash-close" aria-label="Dismiss">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark">FR</span>
+      <span class="brand-name">Forno<em>Rosso</em></span>
+      <p>Wood-fired since first light. {{ restaurant.address }}</p>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      {% for day, time in restaurant.hours %}
+        <p><span>{{ day }}</span><span>{{ time }}</span></p>
+      {% endfor %}
+    </div>
+    <div class="footer-col">
+      <h4>Find Us</h4>
+      <p>{{ restaurant.phone }}</p>
+      <p>{{ restaurant.email }}</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <p><a href="{{ url_for('menu') }}">Menu</a></p>
+      <p><a href="{{ url_for('reservation') }}">Reservations</a></p>
+      <p><a href="{{ url_for('about') }}">Our Story</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; {{ 2026 }} Forno Rosso Trattoria. All rights reserved.</div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
